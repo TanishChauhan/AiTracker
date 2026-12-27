@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the safety checks before every commit. A failure stops the commit.
+# Turn on once per clone: git config core.hooksPath .githooks
+if [ -x .venv/Scripts/python.exe ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
+if [ ! -x "$PY" ]; then
+  echo "No .venv found. Run: python -m uv sync" >&2
+  exit 1
+fi
+# Git sets variables for hooks that would confuse the tests' own temporary repos.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
+exec "$PY" scripts/check.py --quick

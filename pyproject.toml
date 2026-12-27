@@ -1,0 +1,39 @@
+[project]
+name = "ai-news-tracker"
+version = "0.1.0"
+description = "Tracks the good and bad sides of AI news"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pip-audit>=2.10",
+    "pytest>=9.0",
+    "ruff>=0.14",
+]
+
+[tool.uv]
+# This is an application we run, not a library we publish.
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/F/W basics, I import order, B likely bugs, UP modern syntax,
+# S security rules, SIM simpler code, RUF Ruff's own checks
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["S101", "S603", "S607"]  # tests use assert and run git
+
+[tool.mypy]
+strict = true
+files = ["pipeline", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["pipeline/tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
